@@ -17,6 +17,6 @@ jobs:
       - uses: actions/checkout@v4           # trae el código del repositorio al runner
       - uses: actions/setup-node@v4
         with:
-          node-version: 1.0                 # 2. Una versión de Node 20 o más reciente
+          node-version: 22.0                 # 2. Una versión de Node 20 o más reciente
       - name: Pruebas unitarias
         run: node --test                            # 3. El mismo comando con el que corres las pruebas en tu equipo
