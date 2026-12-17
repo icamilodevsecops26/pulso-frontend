@@ -16,7 +16,7 @@ run-name: publicar ${{ inputs.version || github.ref_name }}
 
 on:
   push:
-    tags: ["v1.0.0"]                           # 1. ¿Qué etiquetas deben publicar? (pista: todas las que empiezan por v)
+    tags: ["v*"]                           # 1. ¿Qué etiquetas deben publicar? (pista: todas las que empiezan por v)
   workflow_dispatch:
     inputs:
       version:
@@ -85,4 +85,4 @@ jobs:
       - name: Comprobación en vivo
         # 5 y 6. Completa el comando: la URL publicada y la versión que esperas ver.
         #        Pista: la URL sale del job 'publicar' (needs.publicar.outputs.url).
-        run: node scripts/comprobar-publicacion.mjs "${{needs.pruebas.outputs.url}}" --version "${{env.VERSION}}"
+        run: node scripts/comprobar-publicacion.mjs "${{needs.publicar.outputs.url}}" --version "${{env.VERSION}}"
